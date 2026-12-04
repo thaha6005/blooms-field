@@ -1,6 +1,6 @@
 {
-  "name": "Blooms",
-  "short_name": "Blooms",
+  "name": "Blooms Field",
+  "short_name": "Blooms Field",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
