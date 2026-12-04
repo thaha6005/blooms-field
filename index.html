@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Blooms</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blooms">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#007f43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #007f43; overflow: hidden; }
+  body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+  #wait { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: #fff; font: 600 16px -apple-system, system-ui, sans-serif; color: #1b3a7a; transition: opacity .3s; }
+  #wait img { width: 140px; height: 140px; }
+  #wait a { font-weight: 500; font-size: 14px; color: #1b3a7a; }
+  #wait small { display: none; }
+  .hide { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<!-- Blooms Field web app (the existing deployment; its ID stays the same when the deployment is updated). -->
+<iframe id="app" title="Blooms" allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen"
+  src="https://script.google.com/macros/s/AKfycbxWutyTifvdBqIABL1EPjiZl3L7Vul__2cpTi5l3lzUq4dCYgO7J5bndVJcAbOp9_CbyQ/exec"></iframe>
+<div id="wait">
+  <img src="icon-512.png" alt="Blooms">
+  <div>Opening Blooms…</div>
+  <small id="slow">Taking long? <a href="https://script.google.com/macros/s/AKfycbxWutyTifvdBqIABL1EPjiZl3L7Vul__2cpTi5l3lzUq4dCYgO7J5bndVJcAbOp9_CbyQ/exec">Open it directly</a></small>
+</div>
+<script>
+  // Hide the opening screen when the app has loaded; after 12 seconds offer the direct link.
+  var wait = document.getElementById('wait');
+  document.getElementById('app').addEventListener('load', function () { wait.className = 'hide'; });
+  setTimeout(function () { document.getElementById('slow').style.display = 'block'; }, 12000);
+</script>
+</body>
+</html>
