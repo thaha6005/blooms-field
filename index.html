@@ -38,6 +38,20 @@
   var wait = document.getElementById('wait');
   document.getElementById('app').addEventListener('load', function () { wait.className = 'hide'; });
   setTimeout(function () { document.getElementById('slow').style.display = 'block'; }, 12000);
+
+  // Keeps a copy of the sign-in. The iPhone wipes the app's own storage (inside this frame) when it closes the app
+  // in the background, but keeps this page's. Answers only Google's script frame.
+  var KEY = 'blooms_launch_token';
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)) return;
+    var m = e.data || {};
+    if (m.ks !== 1) return;
+    try {
+      if (m.type === 'set' && m.token) localStorage.setItem(KEY, String(m.token));
+      else if (m.type === 'clear') localStorage.removeItem(KEY);
+      else if (m.type === 'get') e.source.postMessage({ ks: 1, type: 'token', token: localStorage.getItem(KEY) || '' }, e.origin);
+    } catch (err) {}
+  });
 </script>
 </body>
 </html>
